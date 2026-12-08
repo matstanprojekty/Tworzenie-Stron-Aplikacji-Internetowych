@@ -1,0 +1,186 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    font-family: "Times New Roman", serif;
+}
+
+.strona {
+    width: 80%;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: minmax(150px, 25vh) minmax(300px, 50vh) minmax(150px, 25vh);
+    background: #d6d6d6;
+    border: 1px solid #000;
+}
+
+.naglowek {
+    display: grid;
+    grid-template-columns: 80% 20%;
+    border-bottom: 1px solid #000;
+}
+
+.naglowek h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: #ff0;
+    font-size: clamp(1.3rem, 3vw, 2.1rem);
+    font-weight: normal;
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-left: 1px solid #000;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.zawartosc {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 0;
+}
+
+.kolumna-formularza {
+    min-width: 0;
+    padding: 18px 20px 10px;
+    border-right: 1px solid #000;
+    display: flex;
+    flex-direction: column;
+}
+
+.kolumna-formularza form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kolumna-formularza fieldset {
+    align-self: center;
+    width: min(100%, 340px);
+    padding: 10px 14px 20px;
+    border: 2px dashed red;
+    background: #ff0;
+}
+
+.kolumna-formularza legend {
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+.pole {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+    font-size: 1.05rem;
+}
+
+.pole input {
+    width: 100%;
+    min-width: 0;
+    padding: 3px 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid #000;
+    background: #fff;
+}
+
+.przycisk-wyslij {
+    align-self: center;
+    margin-top: auto;
+    padding: 2px 18px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    border: 1px solid #000;
+    cursor: pointer;
+}
+
+.przycisk-wyslij:hover {
+    background: #d0d0d0;
+}
+
+.panel-klienta {
+    min-width: 0;
+    padding: 24px 20px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+.panel-klienta h2 {
+    margin: 0 0 20px;
+    font-size: 1.15rem;
+    font-weight: normal;
+}
+
+.wyniki {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+}
+
+.wyniki p {
+    margin: 0;
+}
+
+.wyniki .komunikat {
+    color: red;
+}
+
+.stopka {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #000;
+    color: red;
+    font-size: 1.15rem;
+}
+
+#wynik {
+    white-space: pre-line;
+}
+
+@media (max-width: 700px) {
+    .strona {
+        width: 95%;
+        grid-template-rows: minmax(100px, auto) auto minmax(70px, auto);
+    }
+
+    .zawartosc {
+        grid-template-columns: 1fr;
+    }
+
+    .kolumna-formularza {
+        min-height: 260px;
+        border-right: 0;
+        border-bottom: 1px solid #000;
+    }
+
+    .panel-klienta {
+        min-height: 180px;
+    }
+}
